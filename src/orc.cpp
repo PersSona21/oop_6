@@ -2,26 +2,28 @@
 #include "../include/outlaw.h"
 #include "../include/werewolf.h"
 
+// конструктор
 OrcVisitor::OrcVisitor(std::shared_ptr<Orc> self) : self(self) {}
 
+// итог боя с разбойником
 bool OrcVisitor::visit(const std::shared_ptr<Outlaw> &other) {
     // Орк убивает разбойника
     self->fight_notify(other, true);
     return true;
 }
-
+// итог боя с орком
 bool OrcVisitor::visit(const std::shared_ptr<Orc> &other) {
     // Орк vs Орк - оба выживают
     self->fight_notify(other, false);
     return false;
 }
-
+// итог боя с оборотнем
 bool OrcVisitor::visit(const std::shared_ptr<Werewolf> &other) {
     // Орк vs Оборотень - оба выживают
     self->fight_notify(other, false);
     return false;
 }
-
+// конструкторы
 Orc::Orc(int x, int y) : NPC(OrcType, x, y) {}
 Orc::Orc(std::istream &is) : NPC(OrcType, is) {}
 
